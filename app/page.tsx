@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, PointerEvent as ReactPointerEvent } from "react";
+import Link from "next/link";
 import { portofolioKustom, produkTemplate } from "./data-produk";
 import type { PortofolioKustom, ProdukTemplate } from "./data-produk";
 import { brandKlien } from "./data-brand";
@@ -15,7 +16,57 @@ const navigasi = [
   ["portofolio", "Portofolio"],
   ["klien", "Klien"],
   ["kontak", "Kontak"],
+  ["video", "Video Demo"],
 ] as const;
+
+type VideoPanduan = {
+  idDrive: string;
+  nama: string;
+  kategori: string;
+  deskripsi: string;
+  slugDemo?: string;
+  tautanLynk?: string;
+};
+
+const daftarVideoPanduan: VideoPanduan[] = [
+  {
+    idDrive: "1oT6mR11IzIK4i_B5958VFj3rYGQ_wM2T",
+    nama: "Finance F&B",
+    kategori: "Bisnis Kuliner",
+    deskripsi: "Sistem pencatatan terintegrasi khusus operasional F&B: pantau omzet harian, biaya belanja bahan, HPP, hingga laba rugi otomatis.",
+    slugDemo: "F%26B-FINANCE",
+    tautanLynk: "https://lynk.id/daysheet/jg5erj23l7ve",
+  },
+  {
+    idDrive: "1cwWTMrqgh3pVb9BO7KWJL4pxPjYLjqYL",
+    nama: "Finance V2",
+    kategori: "Arus Kas",
+    deskripsi: "Template perencanaan keuangan versi 2 untuk mengatur cash flow, alokasi pos pengeluaran, tabungan, dan tracking keuangan secara rapi.",
+    tautanLynk: "https://lynk.id/daysheet/lgowlmeo67od",
+  },
+  {
+    idDrive: "1dskHIzBiKGQpPTRWqteGgu2wBVsaxDCj",
+    nama: "Financial Planner V3",
+    kategori: "Best Seller",
+    deskripsi: "Versi terlengkap dengan visual dashboard interaktif, diagram keuangan dinamis, pemantauan hutang piutang, dan otomatisasi laporan tahunan.",
+    slugDemo: "Financial-Planner-V3",
+    tautanLynk: "https://lynk.id/daysheet/41mmqo71ln5v",
+  },
+  {
+    idDrive: "1hdSpsXCinXHVLqTiKvZPvnGErzMcWcAf",
+    nama: "HPP Kalkulator",
+    kategori: "Penetapan Harga",
+    deskripsi: "Kalkulator Harga Pokok Penjualan (HPP) presisi untuk menghitung biaya bahan baku, upah kerja, kemasan, hingga estimasi margin keuntungan per porsi.",
+    tautanLynk: "https://lynk.id/daysheet/52ge1e7j2dxk",
+  },
+  {
+    idDrive: "1ttRJQ_p0cHb0uHsRO5R_IibwTsQXrYin",
+    nama: "Simple Personal Budgeting",
+    kategori: "Personal Finance",
+    deskripsi: "Pencatatan keuangan harian yang simpel, ringan, dan anti-ribet untuk mencatat pemasukan, belanja harian, dan sisa saldo tabungan.",
+    tautanLynk: "https://lynk.id/daysheet/2jxn9935jdwq",
+  },
+];
 
 const testimoni = [
   {
@@ -92,6 +143,10 @@ function IkonSosial({ nama }: { nama: "instagram" | "tiktok" | "linkedin" }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="4" height="11" /><path d="M6 4.5v.01M12 20v-6.2a4 4 0 0 1 8 0V20M12 9v11" /></svg>;
 }
 
+function IkonVideo() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 14 8-14 8V4z" fill="currentColor" stroke="none" /></svg>;
+}
+
 function LogoBrand({ nama, gambar }: { nama: string; gambar: string }) {
   // Logo dipanggil langsung dari public agar format PNG dan JPG klien ditampilkan konsisten.
   // eslint-disable-next-line @next/next/no-img-element
@@ -146,9 +201,23 @@ export default function Beranda() {
   const [statusPengiriman, setStatusPengiriman] = useState<"siap" | "mengirim" | "berhasil" | "gagal">("siap");
   const [sedangMenyeret, setSedangMenyeret] = useState(false);
   const [gambarAktif, setGambarAktif] = useState<GambarPratinjau | null>(null);
+  const [videoDipilih, setVideoDipilih] = useState(0);
+  const [menuVideoTerbuka, setMenuVideoTerbuka] = useState(false);
+  const wadahDropdownVideo = useRef<HTMLDivElement>(null);
   const jalurTestimoni = useRef<HTMLDivElement>(null);
   const titikAwalSeret = useRef(0);
   const posisiAwalGulir = useRef(0);
+
+  useEffect(() => {
+    if (!menuVideoTerbuka) return;
+    const klikLuar = (e: MouseEvent) => {
+      if (wadahDropdownVideo.current && !wadahDropdownVideo.current.contains(e.target as Node)) {
+        setMenuVideoTerbuka(false);
+      }
+    };
+    window.addEventListener("mousedown", klikLuar);
+    return () => window.removeEventListener("mousedown", klikLuar);
+  }, [menuVideoTerbuka]);
 
   useEffect(() => {
     const pengamatTampil = new IntersectionObserver((entri) => entri.forEach((item) => item.isIntersecting && item.target.classList.add("terlihat")), { threshold: 0.12, rootMargin: "0px 0px -6%" });
@@ -258,7 +327,147 @@ export default function Beranda() {
         <form className="form-kontak" onSubmit={kirimPesan} data-tampil><input type="hidden" name="access_key" value="cbc7d35d-be26-4a11-a167-31260f5ea7d5" /><input type="hidden" name="subject" value="Pesan baru dari website Daysheet" /><input type="hidden" name="from_name" value="Daysheet Website" /><input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} /><label><span>Nama</span><input type="text" name="Nama" placeholder="Nama Anda" autoComplete="name" required /></label><label><span>Nomor Telepon</span><input type="tel" name="Nomor Telepon" placeholder="Contoh: 0812 3456 7890" autoComplete="tel" required /></label><label><span>Pesan</span><textarea name="Pesan" rows={5} placeholder="Ceritakan kebutuhan atau alur kerja yang ingin diperbaiki..." required /></label><button type="submit" disabled={statusPengiriman === "mengirim"}>{statusPengiriman === "mengirim" ? "Sedang Mengirim..." : "Kirim Pesan"} <Panah arah="atas" /></button><p aria-live="polite">{statusPengiriman === "berhasil" ? "Pesan berhasil dikirim. Kami akan segera menghubungi Anda." : statusPengiriman === "gagal" ? "Pesan belum berhasil dikirim. Silakan coba lagi atau hubungi via WhatsApp." : "Pesan akan dikirim ke email Daysheet."}</p></form>
       </section>
 
-      <footer className="footer"><div className="isi-footer"><div className="merek-footer"><a className="merek" href="#beranda"><LogoDaysheet /><strong>Daysheet</strong></a><p>Sistem spreadsheet dan otomatisasi yang dirancang untuk membuat pekerjaan bisnis lebih rapi.</p></div><div><strong>Navigasi</strong><a href="#produk">Produk</a><a href="#portofolio">Portofolio</a><a href="#klien">Klien</a><a href="#testimoni">Testimoni</a><a href="#kontak">Kontak</a></div><div><strong>Hubungi Kami</strong><a href="https://wa.me/6285117238331" target="_blank" rel="noreferrer">0851 1723 8331</a></div><div><strong>Ikuti Daysheet</strong><a href="https://www.instagram.com/daysheet.id/" target="_blank" rel="noreferrer"><IkonSosial nama="instagram" />Instagram</a><a href="https://www.tiktok.com/@daysheet.id" target="_blank" rel="noreferrer"><IkonSosial nama="tiktok" />TikTok</a><a href="https://id.linkedin.com/company/daysheet" target="_blank" rel="noreferrer"><IkonSosial nama="linkedin" />LinkedIn</a></div></div><div className="bawah-footer"><span>© Daysheet 2026. Seluruh hak cipta dilindungi.</span><a href="#beranda">Kembali ke atas <Panah arah="atas" /></a></div></footer>
+      <section className="video-panduan bagian" id="video">
+        <div className="kepala-video" data-tampil>
+          <span className="label-kecil">VIDEO PANDUAN & SHOWCASE</span>
+          <h2>Lihat Cara Kerjanya Langsung</h2>
+          <p>
+            Pilih template di bawah untuk melihat video demonstrasi sistem, alur pencatatan,
+            dan tampilan dashboard interaktifnya.
+          </p>
+        </div>
+
+        {/* Dropdown Selector Template */}
+        <div className="wadah-dropdown-video" ref={wadahDropdownVideo} data-tampil>
+          <button
+            type="button"
+            className={`tombol-pemicu-dropdown ${menuVideoTerbuka ? "terbuka" : ""}`}
+            onClick={() => setMenuVideoTerbuka(!menuVideoTerbuka)}
+            aria-haspopup="listbox"
+            aria-expanded={menuVideoTerbuka}
+          >
+            <div className="isi-pemicu-dropdown">
+              <span className="ikon-pemicu"><IkonVideo /></span>
+              <div className="teks-pemicu">
+                <strong>{daftarVideoPanduan[videoDipilih].nama}</strong>
+              </div>
+            </div>
+            <span className={`panah-dropdown ${menuVideoTerbuka ? "putar" : ""}`} aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16">
+                <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              </svg>
+            </span>
+          </button>
+
+          {menuVideoTerbuka && (
+            <ul className="menu-daftar-video" role="listbox">
+              {daftarVideoPanduan.map((item, indeks) => {
+                const aktif = videoDipilih === indeks;
+                return (
+                  <li key={item.idDrive} role="option" aria-selected={aktif}>
+                    <button
+                      type="button"
+                      className={`item-dropdown-video ${aktif ? "aktif" : ""}`}
+                      onClick={() => {
+                        setVideoDipilih(indeks);
+                        setMenuVideoTerbuka(false);
+                      }}
+                    >
+                      <div className="kiri-item-video">
+                        <span className={`titik-pilih ${aktif ? "aktif" : ""}`}>
+                          {aktif ? "✓" : "▶"}
+                        </span>
+                        <strong>{item.nama}</strong>
+                      </div>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+
+        <div className="bingkai-player-video" data-tampil>
+          <div className="bar-bingkai-video">
+            <div className="titik-bingkai-video" aria-hidden="true">
+              <span className="titik merah" />
+              <span className="titik kuning" />
+              <span className="titik hijau" />
+            </div>
+            <div className="judul-bingkai-video">
+              <IkonVideo />
+              <span>Demo {daftarVideoPanduan[videoDipilih].nama}</span>
+            </div>
+            <a
+              href={`https://drive.google.com/file/d/${daftarVideoPanduan[videoDipilih].idDrive}/view`}
+              target="_blank"
+              rel="noreferrer"
+              className="badge-fullscreen-video"
+              title="Tonton Layar Penuh di Google Drive"
+            >
+              <span>Layar Penuh</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" width="11" height="11">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" stroke="currentColor" strokeWidth="2" fill="none" />
+              </svg>
+            </a>
+          </div>
+
+          <div className="wadah-iframe-video">
+            <iframe
+              key={daftarVideoPanduan[videoDipilih].idDrive}
+              src={`https://drive.google.com/file/d/${daftarVideoPanduan[videoDipilih].idDrive}/preview`}
+              title={`Video Panduan ${daftarVideoPanduan[videoDipilih].nama}`}
+              className="iframe-video-drive"
+              allow="autoplay; encrypted-media; fullscreen"
+              allowFullScreen
+            />
+          </div>
+
+          <div className="kaki-bingkai-video">
+            <div className="info-video-terpilih">
+              <h3>{daftarVideoPanduan[videoDipilih].nama}</h3>
+              <p>{daftarVideoPanduan[videoDipilih].deskripsi}</p>
+              <div className="petunjuk-mobile-video">
+                <svg viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4M12 8h.01" />
+                </svg>
+                <span>Tips: Gunakan tombol <strong>Layar Penuh [↗]</strong> atau putar HP ke posisi horizontal agar tabel spreadsheet terbaca maksimal.</span>
+              </div>
+            </div>
+            <div className="aksi-video-terpilih">
+              {daftarVideoPanduan[videoDipilih].tautanLynk && (
+                <a
+                  href={daftarVideoPanduan[videoDipilih].tautanLynk}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="tombol utama tombol-beli-video"
+                >
+                  Beli Template di Lynk.id <Panah arah="atas" />
+                </a>
+              )}
+              {daftarVideoPanduan[videoDipilih].slugDemo && (
+                <Link
+                  href={`/demo/${daftarVideoPanduan[videoDipilih].slugDemo}`}
+                  className="tombol sekunder tombol-demo-video"
+                >
+                  Coba Demo Interaktif <Panah />
+                </Link>
+              )}
+              <a
+                href={`https://wa.me/6285117238331?text=Halo%20Daysheet%2C%20saya%20tertarik%20konsultasi%20atau%20tanya-tanya%20tentang%20template%20${encodeURIComponent(daftarVideoPanduan[videoDipilih].nama)}%20setelah%20melihat%20video%20demonstrasinya.`}
+                target="_blank"
+                rel="noreferrer"
+                className="tombol sekunder tombol-pesan-video"
+              >
+                Konsultasi WhatsApp <Panah arah="atas" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="footer"><div className="isi-footer"><div className="merek-footer"><a className="merek" href="#beranda"><LogoDaysheet /><strong>Daysheet</strong></a><p>Sistem spreadsheet dan otomatisasi yang dirancang untuk membuat pekerjaan bisnis lebih rapi.</p></div><div><strong>Navigasi</strong><a href="#produk">Produk</a><a href="#portofolio">Portofolio</a><a href="#klien">Klien</a><a href="#testimoni">Testimoni</a><a href="#kontak">Kontak</a><a href="#video">Video Demo</a></div><div><strong>Hubungi Kami</strong><a href="https://wa.me/6285117238331" target="_blank" rel="noreferrer">0851 1723 8331</a></div><div><strong>Ikuti Daysheet</strong><a href="https://www.instagram.com/daysheet.id/" target="_blank" rel="noreferrer"><IkonSosial nama="instagram" />Instagram</a><a href="https://www.tiktok.com/@daysheet.id" target="_blank" rel="noreferrer"><IkonSosial nama="tiktok" />TikTok</a><a href="https://id.linkedin.com/company/daysheet" target="_blank" rel="noreferrer"><IkonSosial nama="linkedin" />LinkedIn</a></div></div><div className="bawah-footer"><span>© Daysheet 2026. Seluruh hak cipta dilindungi.</span><a href="#beranda">Kembali ke atas <Panah arah="atas" /></a></div></footer>
 
       {gambarAktif && (
         <div className="lightbox-produk" role="dialog" aria-modal="true" aria-label={`Pratinjau gambar ${gambarAktif.label}`} onClick={() => setGambarAktif(null)}>
