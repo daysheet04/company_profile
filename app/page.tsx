@@ -330,7 +330,7 @@ export default function Beranda() {
       <section className="video-panduan bagian" id="video">
         <div className="kepala-video" data-tampil>
           <span className="label-kecil">VIDEO PANDUAN & SHOWCASE</span>
-          <h2>Lihat Cara Kerjanya Langsung</h2>
+          <h2>Tutorial Cara Penggunaan Sheet</h2>
           <p>
             Pilih template di bawah untuk melihat video demonstrasi sistem, alur pencatatan,
             dan tampilan dashboard interaktifnya.

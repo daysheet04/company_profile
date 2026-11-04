@@ -61,6 +61,22 @@ function IkonMindAI({ nama }: { nama: "spark" | "send" | "close" }) {
   if (nama === "close") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" /></svg>;
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.5 5.2 2.8 7.5 8 8-5.2.5-7.5 2.8-8 8-.5-5.2-2.8-7.5-8-8 5.2-.5 7.5-2.8 8-8Z" /><path d="M19 3v4M21 5h-4M5 17v3M6.5 18.5h-3" /></svg>;
 }
+function LogoMindAI({ className = "" }: { className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/optimized/mindai-logo-96.webp"
+      srcSet="/optimized/mindai-logo-96.webp 1x, /optimized/mindai-logo-192.webp 2x"
+      alt="MindAI"
+      className={`logo-mindai-img ${className}`}
+      width="44"
+      height="44"
+      loading="eager"
+      decoding="async"
+    />
+  );
+}
+
 
 export default function MindAI() {
   const [terbuka, setTerbuka] = useState(false);
@@ -151,7 +167,7 @@ export default function MindAI() {
     <aside ref={wadahMindAI} className={`mindai ${terbuka ? "mindai-terbuka" : ""}`} aria-label="MindAI Admin Daysheet AI">
       <section className="mindai-panel" role="dialog" aria-modal="false" aria-label="Percakapan dengan MindAI">
         <header className="mindai-header">
-          <span className="mindai-avatar"><IkonMindAI nama="spark" /></span>
+          <span className="mindai-avatar"><LogoMindAI /></span>
           <div><strong>MindAI</strong><small><i /> Admin Daysheet AI</small></div>
           <button type="button" onClick={() => setTerbuka(false)} aria-label="Tutup MindAI"><IkonMindAI nama="close" /></button>
         </header>
@@ -170,7 +186,7 @@ export default function MindAI() {
       </section>
 
       <button className="mindai-trigger" type="button" onClick={() => setTerbuka(!terbuka)} aria-expanded={terbuka} aria-label={terbuka ? "Tutup MindAI" : "Buka MindAI"}>
-        <span><IkonMindAI nama={terbuka ? "close" : "spark"} /></span>
+        <span>{terbuka ? <IkonMindAI nama="close" /> : <LogoMindAI />}</span>
         <div><strong>Ask MindAI</strong><small>Admin Daysheet AI</small></div>
       </button>
     </aside>
