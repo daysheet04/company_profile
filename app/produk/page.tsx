@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Produk Daysheet — Template Spreadsheet Siap Pakai",
     description: "Lihat seluruh koleksi template spreadsheet Daysheet untuk personal finance, FnB, inventory, dan operasional bisnis.",
-    url: "https://daysheet.my.id/produk",
+    url: "https://daysheet.id/produk",
     siteName: "Daysheet",
     locale: "id_ID",
     type: "website",

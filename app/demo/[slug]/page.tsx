@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: PropertiHalaman): Promise<Met
     openGraph: {
       title: judul,
       description: deskripsi,
-      url: `https://daysheet.my.id/demo/${encodeURIComponent(slug)}`,
+      url: `https://daysheet.id/demo/${encodeURIComponent(slug)}`,
       siteName: "Daysheet",
       locale: "id_ID",
       type: "website",

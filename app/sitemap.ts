@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { portofolioKustom, produkTemplate } from "./data-produk";
 
-const alamatSitus = "https://daysheet.my.id";
+const alamatSitus = "https://daysheet.id";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const tanggalSekarang = new Date();

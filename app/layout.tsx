@@ -3,7 +3,7 @@ import "./globals.css";
 import MindAI from "./MindAI";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://daysheet.my.id"),
+  metadataBase: new URL("https://daysheet.id"),
   title: {
     default: "Daysheet — Jasa Pembuatan Template & Sistem Spreadsheet Otomatis",
     template: "%s | Daysheet",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "google apps script",
     "sistem keuangan fnb excel",
   ],
-  authors: [{ name: "Daysheet", url: "https://daysheet.my.id" }],
+  authors: [{ name: "Daysheet", url: "https://daysheet.id" }],
   creator: "Daysheet",
   publisher: "Daysheet",
   alternates: {
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Daysheet — Jasa Pembuatan Template & Sistem Spreadsheet Otomatis",
     description:
       "Sistem spreadsheet, dashboard bisnis, pelaporan, dan otomatisasi untuk bisnis yang ingin bekerja lebih rapi dan efisien.",
-    url: "https://daysheet.my.id",
+    url: "https://daysheet.id",
     siteName: "Daysheet",
     locale: "id_ID",
     type: "website",
@@ -87,10 +87,10 @@ const jsonLdData = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://daysheet.my.id/#organization",
+      "@id": "https://daysheet.id/#organization",
       name: "Daysheet",
-      url: "https://daysheet.my.id",
-      logo: "https://daysheet.my.id/optimized/logo-daysheet-192.png",
+      url: "https://daysheet.id",
+      logo: "https://daysheet.id/optimized/logo-daysheet-192.png",
       description:
         "Penyedia jasa pembuatan spreadsheet kustom, dashboard bisnis interaktif, dan template sistem otomatisasi Google Sheets & Excel.",
       telephone: "+6285117238331",
@@ -109,21 +109,21 @@ const jsonLdData = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://daysheet.my.id/#website",
-      url: "https://daysheet.my.id",
+      "@id": "https://daysheet.id/#website",
+      url: "https://daysheet.id",
       name: "Daysheet",
       description: "Jasa Pembuatan Template & Sistem Spreadsheet Otomatis",
       publisher: {
-        "@id": "https://daysheet.my.id/#organization",
+        "@id": "https://daysheet.id/#organization",
       },
       inLanguage: "id-ID",
     },
     {
       "@type": "ProfessionalService",
-      "@id": "https://daysheet.my.id/#service",
+      "@id": "https://daysheet.id/#service",
       name: "Daysheet — Jasa Sistem Spreadsheet & Otomatisasi",
-      url: "https://daysheet.my.id",
-      image: "https://daysheet.my.id/Financev3.png",
+      url: "https://daysheet.id",
+      image: "https://daysheet.id/Financev3.png",
       telephone: "+6285117238331",
       priceRange: "$$",
       areaServed: "ID",
