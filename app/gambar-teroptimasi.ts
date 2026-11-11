@@ -6,7 +6,7 @@ export function normalisasiAlamatGambar(sumber: string) {
 export function gambarWebp(sumber: string, lebar: number) {
   const alamat = normalisasiAlamatGambar(sumber);
   const namaFile = alamat.split("/").at(-1)?.replace(/\.(?:png|jpe?g)$/i, "");
-  return namaFile ? `/optimized/${namaFile}-${lebar}.webp` : alamat;
+  return namaFile ? `/optimized/${encodeURIComponent(namaFile)}-${lebar}.webp` : alamat;
 }
 
 export function srcSetWebp(sumber: string, daftarLebar: readonly number[]) {

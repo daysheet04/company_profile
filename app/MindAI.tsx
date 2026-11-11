@@ -61,7 +61,7 @@ function IkonMindAI({ nama }: { nama: "spark" | "send" | "close" }) {
   if (nama === "close") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" /></svg>;
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.5 5.2 2.8 7.5 8 8-5.2.5-7.5 2.8-8 8-.5-5.2-2.8-7.5-8-8 5.2-.5 7.5-2.8 8-8Z" /><path d="M19 3v4M21 5h-4M5 17v3M6.5 18.5h-3" /></svg>;
 }
-function LogoMindAI({ className = "" }: { className?: string }) {
+function LogoMindAI({ className = "", prioritas = "lazy" }: { className?: string; prioritas?: "eager" | "lazy" }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -71,7 +71,7 @@ function LogoMindAI({ className = "" }: { className?: string }) {
       className={`logo-mindai-img ${className}`}
       width="44"
       height="44"
-      loading="eager"
+      loading={prioritas}
       decoding="async"
     />
   );

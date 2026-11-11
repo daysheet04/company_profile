@@ -1,0 +1,23 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# Cache content-hashed assets immutably
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache self-hosted font immutably
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache optimized images cleanly
+/optimized/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/brand/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/mindai-logo.webp
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+

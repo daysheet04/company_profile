@@ -24,6 +24,7 @@ type VideoPanduan = {
   nama: string;
   kategori: string;
   deskripsi: string;
+  posterNama: string;
   slugDemo?: string;
   tautanLynk?: string;
 };
@@ -34,6 +35,7 @@ const daftarVideoPanduan: VideoPanduan[] = [
     nama: "Finance F&B",
     kategori: "Bisnis Kuliner",
     deskripsi: "Sistem pencatatan terintegrasi khusus operasional F&B: pantau omzet harian, biaya belanja bahan, HPP, hingga laba rugi otomatis.",
+    posterNama: "f&b",
     slugDemo: "F%26B-FINANCE",
     tautanLynk: "https://lynk.id/daysheet/jg5erj23l7ve",
   },
@@ -42,6 +44,7 @@ const daftarVideoPanduan: VideoPanduan[] = [
     nama: "Finance V2",
     kategori: "Arus Kas",
     deskripsi: "Template perencanaan keuangan versi 2 untuk mengatur cash flow, alokasi pos pengeluaran, tabungan, dan tracking keuangan secara rapi.",
+    posterNama: "gambarhome",
     tautanLynk: "https://lynk.id/daysheet/lgowlmeo67od",
   },
   {
@@ -49,6 +52,7 @@ const daftarVideoPanduan: VideoPanduan[] = [
     nama: "Financial Planner V3",
     kategori: "Best Seller",
     deskripsi: "Versi terlengkap dengan visual dashboard interaktif, diagram keuangan dinamis, pemantauan hutang piutang, dan otomatisasi laporan tahunan.",
+    posterNama: "Financev3",
     slugDemo: "Financial-Planner-V3",
     tautanLynk: "https://lynk.id/daysheet/41mmqo71ln5v",
   },
@@ -57,6 +61,7 @@ const daftarVideoPanduan: VideoPanduan[] = [
     nama: "HPP Kalkulator",
     kategori: "Penetapan Harga",
     deskripsi: "Kalkulator Harga Pokok Penjualan (HPP) presisi untuk menghitung biaya bahan baku, upah kerja, kemasan, hingga estimasi margin keuntungan per porsi.",
+    posterNama: "produk1",
     tautanLynk: "https://lynk.id/daysheet/52ge1e7j2dxk",
   },
   {
@@ -64,6 +69,7 @@ const daftarVideoPanduan: VideoPanduan[] = [
     nama: "Simple Personal Budgeting",
     kategori: "Personal Finance",
     deskripsi: "Pencatatan keuangan harian yang simpel, ringan, dan anti-ribet untuk mencatat pemasukan, belanja harian, dan sisa saldo tabungan.",
+    posterNama: "simple",
     tautanLynk: "https://lynk.id/daysheet/2jxn9935jdwq",
   },
 ];
@@ -148,9 +154,9 @@ function IkonVideo() {
 }
 
 function LogoBrand({ nama, gambar }: { nama: string; gambar: string }) {
-  // Logo dipanggil langsung dari public agar format PNG dan JPG klien ditampilkan konsisten.
+  // Logo dipanggil langsung dari public agar format WebP klien ditampilkan konsisten.
   // eslint-disable-next-line @next/next/no-img-element
-  return <div className="kartu-logo-brand"><img src={gambar} alt={`Logo ${nama}`} loading="lazy" decoding="async" /><strong>{nama}</strong></div>;
+  return <div className="kartu-logo-brand"><img src={gambar} alt={`Logo ${nama}`} width="180" height="65" loading="lazy" decoding="async" /><strong>{nama}</strong></div>;
 }
 
 type GambarPratinjau = { sumber: string; label: string };
@@ -189,7 +195,7 @@ function DashboardHero() {
     <div className="visual-hero" aria-label="Laptop dengan pekerjaan spreadsheet yang kompleks dan berantakan">
       {/* Aset hero dibuat khusus untuk menggambarkan pekerjaan spreadsheet sebelum dirapikan Daysheet. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="gambar-chaos-hero" src="/optimized/hero-chaos-spreadsheet-720.webp" srcSet="/optimized/hero-chaos-spreadsheet-480.webp 480w, /optimized/hero-chaos-spreadsheet-640.webp 640w, /optimized/hero-chaos-spreadsheet-720.webp 720w, /optimized/hero-chaos-spreadsheet-960.webp 960w, /optimized/hero-chaos-spreadsheet-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1200px) 52vw, 680px" alt="Laptop dengan spreadsheet penuh tabel, sticky notes, kalkulator, dan kertas kerja" width="1536" height="1024" loading="eager" decoding="sync" fetchPriority="high" />
+      <img className="gambar-chaos-hero" src="/optimized/hero-chaos-spreadsheet-720.webp" srcSet="/optimized/hero-chaos-spreadsheet-380.webp 380w, /optimized/hero-chaos-spreadsheet-480.webp 480w, /optimized/hero-chaos-spreadsheet-640.webp 640w, /optimized/hero-chaos-spreadsheet-720.webp 720w, /optimized/hero-chaos-spreadsheet-960.webp 960w, /optimized/hero-chaos-spreadsheet-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1200px) 52vw, 680px" alt="Laptop dengan spreadsheet penuh tabel, sticky notes, kalkulator, dan kertas kerja" width="1536" height="1024" loading="eager" decoding="async" fetchPriority="high" />
     </div>
   );
 }
@@ -202,6 +208,7 @@ export default function Beranda() {
   const [sedangMenyeret, setSedangMenyeret] = useState(false);
   const [gambarAktif, setGambarAktif] = useState<GambarPratinjau | null>(null);
   const [videoDipilih, setVideoDipilih] = useState(0);
+  const [videoDimuat, setVideoDimuat] = useState(false);
   const [menuVideoTerbuka, setMenuVideoTerbuka] = useState(false);
   const wadahDropdownVideo = useRef<HTMLDivElement>(null);
   const jalurTestimoni = useRef<HTMLDivElement>(null);
@@ -360,13 +367,15 @@ export default function Beranda() {
           </button>
 
           {menuVideoTerbuka && (
-            <ul className="menu-daftar-video" role="listbox">
+            <ul className="menu-daftar-video" role="listbox" aria-label="Pilih template video demo">
               {daftarVideoPanduan.map((item, indeks) => {
                 const aktif = videoDipilih === indeks;
                 return (
-                  <li key={item.idDrive} role="option" aria-selected={aktif}>
+                  <li key={item.idDrive} role="none">
                     <button
                       type="button"
+                      role="option"
+                      aria-selected={aktif}
                       className={`item-dropdown-video ${aktif ? "aktif" : ""}`}
                       onClick={() => {
                         setVideoDipilih(indeks);
@@ -413,14 +422,43 @@ export default function Beranda() {
           </div>
 
           <div className="wadah-iframe-video">
-            <iframe
-              key={daftarVideoPanduan[videoDipilih].idDrive}
-              src={`https://drive.google.com/file/d/${daftarVideoPanduan[videoDipilih].idDrive}/preview`}
-              title={`Video Panduan ${daftarVideoPanduan[videoDipilih].nama}`}
-              className="iframe-video-drive"
-              allow="autoplay; encrypted-media; fullscreen"
-              allowFullScreen
-            />
+            {videoDimuat ? (
+              <iframe
+                key={daftarVideoPanduan[videoDipilih].idDrive}
+                src={`https://drive.google.com/file/d/${daftarVideoPanduan[videoDipilih].idDrive}/preview?autoplay=1`}
+                title={`Video Panduan ${daftarVideoPanduan[videoDipilih].nama}`}
+                className="iframe-video-drive"
+                allow="autoplay; encrypted-media; fullscreen"
+                allowFullScreen
+              />
+            ) : (
+              <div className="fasad-video-drive">
+                {/* Fasad gambar lokal agar iframe Google Drive tidak memuat skrip & cookie pihak ketiga sebelum diputar. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  className="gambar-fasad-video"
+                  src={gambarWebp(daftarVideoPanduan[videoDipilih].posterNama, 720)}
+                  srcSet={srcSetWebp(daftarVideoPanduan[videoDipilih].posterNama, [320, 480, 640, 720, 960])}
+                  sizes="(max-width: 760px) calc(100vw - 24px), 1040px"
+                  alt={`Pratinjau video panduan ${daftarVideoPanduan[videoDipilih].nama}`}
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <button
+                  type="button"
+                  className="tombol-putar-fasad"
+                  onClick={() => setVideoDimuat(true)}
+                  aria-label={`Putar video panduan ${daftarVideoPanduan[videoDipilih].nama}`}
+                >
+                  <span className="ikon-play-fasad" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" /></svg>
+                  </span>
+                  <span className="teks-play-fasad">Putar Video — {daftarVideoPanduan[videoDipilih].nama}</span>
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="kaki-bingkai-video">

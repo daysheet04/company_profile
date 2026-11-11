@@ -1,13 +1,15 @@
-import { mkdir } from "node:fs/promises";
+import { mkdir, readdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
 const root = process.cwd();
 const publicDir = path.join(root, "public");
 const outputDir = path.join(publicDir, "optimized");
+const brandDir = path.join(publicDir, "brand");
+const brandOutputDir = path.join(outputDir, "brand");
 
 const images = [
-  { file: "hero-chaos-spreadsheet.png", widths: [480, 640, 720, 960, 1280], quality: 78 },
+  { file: "hero-chaos-spreadsheet.png", widths: [380, 480, 640, 720, 960, 1280], quality: 78 },
   { file: "gambarhome.png", widths: [320, 480, 640, 720, 960], quality: 82 },
   { file: "Financev3.png", widths: [320, 480, 640, 720, 960], quality: 84 },
   { file: "f&b.png", widths: [320, 480, 640, 720, 960], quality: 84 },
@@ -41,4 +43,15 @@ await sharp(path.join(publicDir, "logo-daysheet.png"))
   .png({ compressionLevel: 9, palette: true })
   .toFile(path.join(outputDir, "logo-daysheet-192.png"));
 
-console.log(`Generated ${images.reduce((total, image) => total + image.widths.length, 1)} optimized images in ${outputDir}`);
+await mkdir(brandOutputDir, { recursive: true });
+const brandFiles = (await readdir(brandDir)).filter((name) => /\.(?:png|jpe?g)$/i.test(name));
+for (const file of brandFiles) {
+  const input = path.join(brandDir, file);
+  const base = path.parse(file).name;
+  await sharp(input)
+    .resize({ width: 280, height: 140, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: 86, alphaQuality: 95, effort: 5 })
+    .toFile(path.join(brandOutputDir, `${base}.webp`));
+}
+
+console.log(`Generated ${images.reduce((total, image) => total + image.widths.length, 1) + brandFiles.length} optimized images in ${outputDir}`);
