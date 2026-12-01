@@ -1,18 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { portofolioKustom, produkTemplate } from "../../data-produk";
+import NavbarDemo from "./NavbarDemo";
+import type { ItemNavDemo } from "./NavbarDemo";
 
 type PropertiHalaman = { params: Promise<{ slug: string }> };
-
-function LogoDaysheet() {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img className="logo-asli" src="/optimized/logo-daysheet-96.webp" srcSet="/optimized/logo-daysheet-96.webp 1x, /optimized/logo-daysheet-192.webp 2x" alt="Logo Daysheet" width="46" height="46" />;
-}
-
-function PanahKiri() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h11" /></svg>;
-}
 
 function urlUntukIframe(url: string) {
   const urlBersih = url.trim().replace(/,+$/, "");
@@ -30,13 +22,46 @@ function urlUntukIframe(url: string) {
 
 const daftarDemo = [...produkTemplate, ...portofolioKustom];
 
+const daftarTemplateDemo: ItemNavDemo[] = produkTemplate
+  .filter((item) => Boolean(item.demoSheet && item.slug))
+  .map((item) => ({
+    slug: item.slug,
+    nama: item.nama,
+    kategori: item.kategori,
+    demo: `/demo/${encodeURIComponent(item.slug)}`,
+    jenis: "template",
+    tautanProduk: item.tautan && item.tautan !== "#" ? item.tautan : undefined,
+  }));
+
+const daftarPortofolioDemo: ItemNavDemo[] = portofolioKustom
+  .filter((item) => Boolean(item.demoSheet && item.slug))
+  .map((item) => ({
+    slug: item.slug!,
+    nama: item.nama,
+    kategori: item.kategori,
+    demo: `/demo/${encodeURIComponent(item.slug!)}`,
+    jenis: "portofolio",
+  }));
+
+function cariDemoBySlug(slug: string) {
+  let slugTerdekode = slug;
+  try {
+    slugTerdekode = decodeURIComponent(slug);
+  } catch {
+    slugTerdekode = slug;
+  }
+  return daftarDemo.find(
+    (item) => Boolean(item.demoSheet) && (item.slug === slug || item.slug === slugTerdekode),
+  );
+}
+
 export function generateStaticParams() {
   return daftarDemo.filter((item) => item.demoSheet && item.slug).map((item) => ({ slug: item.slug! }));
 }
 
 export async function generateMetadata({ params }: PropertiHalaman): Promise<Metadata> {
   const { slug } = await params;
-  const produk = daftarDemo.find((item) => item.slug === slug && item.demoSheet);
+  const produk = cariDemoBySlug(slug);
   const judul = produk ? `Demo ${produk.nama} — Daysheet` : "Demo Produk — Daysheet";
   const deskripsi = produk
     ? `${produk.deskripsi} Coba langsung interactive demo spreadsheet di Daysheet.`
@@ -46,12 +71,12 @@ export async function generateMetadata({ params }: PropertiHalaman): Promise<Met
     title: judul,
     description: deskripsi,
     alternates: {
-      canonical: `/demo/${encodeURIComponent(slug)}`,
+      canonical: `/demo/${encodeURIComponent(produk?.slug ?? slug)}`,
     },
     openGraph: {
       title: judul,
       description: deskripsi,
-      url: `https://daysheet.id/demo/${encodeURIComponent(slug)}`,
+      url: `https://daysheet.id/demo/${encodeURIComponent(produk?.slug ?? slug)}`,
       siteName: "Daysheet",
       locale: "id_ID",
       type: "website",
@@ -68,20 +93,29 @@ export async function generateMetadata({ params }: PropertiHalaman): Promise<Met
 
 export default async function HalamanDemo({ params }: PropertiHalaman) {
   const { slug } = await params;
-  const produk = daftarDemo.find((item) => item.slug === slug && item.demoSheet);
-  if (!produk) notFound();
+  const produk = cariDemoBySlug(slug);
+  if (!produk || !produk.demoSheet || !produk.slug) notFound();
 
   const sumberIframe = urlUntukIframe(produk.demoSheet);
+  const itemAktif: ItemNavDemo =
+    daftarTemplateDemo.find((item) => item.slug === produk.slug)
+    ?? daftarPortofolioDemo.find((item) => item.slug === produk.slug)
+    ?? {
+      slug: produk.slug,
+      nama: produk.nama,
+      kategori: produk.kategori,
+      demo: `/demo/${encodeURIComponent(produk.slug)}`,
+      jenis: "tautan" in produk ? "template" : "portofolio",
+      tautanProduk: "tautan" in produk && produk.tautan !== "#" ? produk.tautan : undefined,
+    };
 
   return (
     <main className="halaman-demo">
-      <header className="navbar-demo">
-        <Link className="merek" href="/"><LogoDaysheet /><strong>Daysheet</strong></Link>
-        <div className="judul-navbar-demo"><span>DEMO PRODUK</span><strong>{produk.nama}</strong></div>
-        <nav aria-label="Navigasi demo produk">
-          <Link href="/"><PanahKiri /> Kembali ke Beranda</Link>
-        </nav>
-      </header>
+      <NavbarDemo
+        aktif={itemAktif}
+        daftarTemplate={daftarTemplateDemo}
+        daftarPortofolio={daftarPortofolioDemo}
+      />
       <section className="area-iframe-demo" aria-label={`Demo ${produk.nama}`}>
         <iframe src={sumberIframe} title={`Demo ${produk.nama} dari Daysheet`} allow="clipboard-read; clipboard-write; fullscreen" loading="eager" />
       </section>
