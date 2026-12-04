@@ -180,15 +180,26 @@ h2 { margin-bottom: 0; font-size: clamp(43px, 5vw, 68px); font-weight: 650; lett
 .rincian-studi p { margin: 0; color: rgba(255,255,255,.72); font-size: 11px; line-height: 1.65; }
 
 /* Klien */
-.klien { display: block; background: var(--sage); text-align: center; }
+.klien { display: block; overflow: hidden; background: var(--sage); text-align: center; }
 .salinan-klien { max-width: 950px; margin-inline: auto; }
 .salinan-klien h2 { font-size: clamp(45px,5vw,68px); }
 .salinan-klien > p { max-width: 650px; margin: 28px auto 0; color: #566d5e; font-size: 17px; line-height: 1.72; }
-.grid-klien { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; margin-top: 62px; }
-.grid-klien > div { min-height: 130px; display: grid; place-items: center; align-content: center; gap: 12px; padding: 16px 12px; border-radius: 18px; background: rgba(255,255,255,.76); transition: transform .3s var(--halus), background .3s, box-shadow .3s; }
-.grid-klien > div:hover { background: var(--putih); box-shadow: 0 15px 30px rgba(50,75,58,.09); transform: translateY(-4px); }
-.kartu-logo-brand img { width: 100%; height: 65px; object-fit: contain; mix-blend-mode: multiply; }
-.grid-klien strong { color: #65766a; font-size: 11px; letter-spacing: .04em; text-align: center; text-transform: uppercase; }
+.bungkus-marquee-klien { position: relative; margin-top: 52px; margin-inline: calc(max(24px, (100vw - 1380px) / 2) * -1); overflow: hidden; border-top: 1px solid rgba(56,82,64,.16); border-bottom: 1px solid rgba(56,82,64,.16); background: var(--putih); }
+.bungkus-marquee-klien::before, .bungkus-marquee-klien::after { position: absolute; z-index: 3; top: 0; bottom: 0; width: clamp(28px, 4.5vw, 68px); pointer-events: none; content: ""; }
+.bungkus-marquee-klien::before { left: 0; background: linear-gradient(90deg, var(--putih) 0%, rgba(252,251,248,0) 100%); }
+.bungkus-marquee-klien::after { right: 0; background: linear-gradient(270deg, var(--putih) 0%, rgba(252,251,248,0) 100%); }
+.wadah-marquee-klien { overflow: hidden; padding: 0; touch-action: pan-y; contain: layout style; cursor: grab; user-select: none; }
+.wadah-marquee-klien.sedang-diseret { cursor: grabbing; }
+.jalur-marquee-klien { display: flex; width: max-content; will-change: transform; backface-visibility: hidden; transform: translate3d(0, 0, 0); }
+.set-marquee-klien { display: flex; align-items: stretch; gap: 0; padding-right: 0; }
+.item-logo-brand { position: relative; flex: 0 0 auto; min-width: clamp(210px, 19vw, 270px); min-height: 152px; display: inline-flex; align-items: center; justify-content: center; padding: 34px clamp(38px, 4vw, 56px); border: 0; background: transparent; cursor: pointer; transition: background .2s ease; }
+.item-logo-brand::after { position: absolute; top: 26%; bottom: 26%; right: 0; width: 1px; border-radius: 999px; background: rgba(56,82,64,.16); pointer-events: none; content: ""; }
+.item-logo-brand img { height: clamp(56px, 5.2vw, 72px); width: auto; max-width: clamp(160px, 17vw, 224px); object-fit: contain; pointer-events: none; transition: transform .24s var(--halus); }
+.item-logo-brand.logo-kotak img { border-radius: 14px; }
+.item-logo-brand:hover { background: rgba(204,220,200,.24); }
+.item-logo-brand:hover img { transform: scale(1.07); }
+.item-logo-brand.aktif { background: rgba(204,220,200,.38); box-shadow: inset 0 -3px 0 var(--navy); }
+.item-logo-brand.aktif img { transform: scale(1.09); }
 
 /* Testimoni */
 .testimoni { display: block; overflow: hidden; background: var(--lavender); text-align: center; }
@@ -516,6 +527,8 @@ h2 { margin-bottom: 0; font-size: clamp(43px, 5vw, 68px); font-weight: 650; lett
   .rincian-studi { grid-template-columns: repeat(3,1fr); }
   .tag-teknologi { grid-column: 1/-1; }
   .salinan-klien { max-width: 750px; }
+  .bungkus-marquee-klien { margin-top: 42px; margin-inline: -27px; }
+  .item-logo-brand { min-height: 132px; }
   .carousel-testimoni { padding-inline: 46px; }
   .jalur-testimoni article { min-width: calc(100% - 8px); }
   .kontak { grid-template-columns: 1fr; }
@@ -582,8 +595,11 @@ h2 { margin-bottom: 0; font-size: clamp(43px, 5vw, 68px); font-weight: 650; lett
   .judul-studi h2 { font-size: 45px; }
   .rincian-studi { grid-template-columns: 1fr; }
   .tag-teknologi { grid-column: 1; }
-  .grid-klien { grid-template-columns: repeat(2,1fr); gap: 8px; }
-  .grid-klien > div { min-height: 112px; }
+  .bungkus-marquee-klien { margin-top: 34px; margin-inline: -18px; }
+  .bungkus-marquee-klien::before, .bungkus-marquee-klien::after { width: 22px; }
+  .item-logo-brand { min-width: 168px; min-height: 112px; padding: 24px 28px; }
+  .item-logo-brand img { height: 48px; max-width: 158px; }
+  .item-logo-brand.logo-kotak img { border-radius: 11px; }
   .carousel-testimoni { padding-inline: 0; }
   .panah-testimoni { width: 42px; height: 42px; border-radius: 13px; }
   .panah-testimoni.kiri { left: 5px; }

@@ -5,8 +5,8 @@ import type { FormEvent, PointerEvent as ReactPointerEvent } from "react";
 import Link from "next/link";
 import { portofolioKustom, produkTemplate } from "./data-produk";
 import type { PortofolioKustom, ProdukTemplate } from "./data-produk";
-import { brandKlien } from "./data-brand";
 import { gambarWebp, normalisasiAlamatGambar, srcSetWebp } from "./gambar-teroptimasi";
+import MarqueeKlien from "./MarqueeKlien";
 
 const gambarHero = "/gambarhome.png";
 
@@ -151,12 +151,6 @@ function IkonSosial({ nama }: { nama: "instagram" | "tiktok" | "linkedin" }) {
 
 function IkonVideo() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 14 8-14 8V4z" fill="currentColor" stroke="none" /></svg>;
-}
-
-function LogoBrand({ nama, gambar }: { nama: string; gambar: string }) {
-  // Logo dipanggil langsung dari public agar format WebP klien ditampilkan konsisten.
-  // eslint-disable-next-line @next/next/no-img-element
-  return <div className="kartu-logo-brand"><img src={gambar} alt={`Logo ${nama}`} width="180" height="65" loading="lazy" decoding="async" /><strong>{nama}</strong></div>;
 }
 
 type GambarPratinjau = { sumber: string; label: string };
@@ -320,7 +314,7 @@ export default function Beranda() {
 
       <section className="klien bagian" id="klien">
         <div className="salinan-klien" data-tampil><span className="label-kecil">TESTIMONI</span><h2>Brand yang sudah menjadi client kami</h2><p>Sudah 100+ project kami kerjakan untuk membantu berbagai kebutuhan bisnis.</p></div>
-        <div className="grid-klien" data-tampil>{brandKlien.map((brand) => <LogoBrand key={brand.nama} {...brand} />)}</div>
+        <MarqueeKlien />
       </section>
 
       <section className="testimoni bagian" id="testimoni">
